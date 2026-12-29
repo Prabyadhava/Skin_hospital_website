@@ -28,5 +28,6 @@
         .js .fragments__stage { height: 100lvh; }
         .js .fragments__caption { --bars: calc(100lvh - 100svh); }
     }
+    @media (max-width: 639px) { .js .fragments { --pace: 62vh; } }
     @media (min-width: 1024px) { .js .fragments { --pace: 105vh; } }
 }

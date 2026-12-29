@@ -15,6 +15,7 @@ Use `npm run dev` alongside `php artisan serve` while editing CSS or JavaScript.
 ## Where things are
 
 - `config/clinic.php`: all content (treatments, doctor, hours, addresses, testimonials, phone)
+- `config/care.php`: symptoms, reasons, food advice and reassurance in the treatment pop-up (the doctor should approve changes)
 - `resources/views/sections`: homepage sections; `pages`: each page; `partials`: shared parts
 - `resources/css/treatments.css` and `resources/js/modules/treatments.js`: the horizontal gallery
 - `public/images/art`: rendered artwork, each with a half-size `-sm` version

@@ -7,13 +7,22 @@
 .hero__support p { font-size: 1.125rem; margin-bottom: 2rem; }
 .hero__stage { display: flex; flex-direction: column; }
 .hero__copy { order: -1; }
-.hero__media { position: relative; height: min(110vw, 72svh); overflow: hidden; }
+.hero__media { position: relative; height: min(74vw, 64svh); overflow: hidden; }
 .hero__image, .hero__image img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
 .hero__scrim { position: absolute; inset: 0; background: var(--ivory); opacity: 0; }
 .hero__veil { display: none; position: absolute; inset: 0; background: var(--ivory); transform-origin: top; }
 .hero__mission { padding: var(--section) var(--gutter); max-width: 62rem; }
 .hero__mission h2 { font: 600 1.125rem/1.4 var(--sans); letter-spacing: 0; margin-bottom: 1.5rem; }
 .hero__mission p { font: 400 clamp(1.6rem, 3vw, 2.9rem)/1.32 var(--serif); color: var(--green-deep); }
+
+@media (max-width: 639px) {
+    /* Headline, buttons and the face all fit on the first screen. */
+    .hero__copy { padding-block: 1.25rem 1.75rem; }
+    .hero__support { margin-top: 1.25rem; }
+    .hero__support p { font-size: 1.0625rem; margin-bottom: 1.5rem; }
+    .hero__support .actions { gap: 1rem; }
+    .hero__support .button { padding-inline: 1.4rem; }
+}
 
 @media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
     .js .hero { padding-top: 0; }
@@ -118,4 +127,4 @@ html:not(.js) .stories__nav { display: none; }
 @media (min-width: 768px) { .locations__cards { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 @media (max-width: 1500px) { .slot--short { padding-inline: 0.6rem; justify-content: flex-end; } .slot--short b { display: none; } }
 @media (max-width: 1023px) { .slot--short { padding: 0; } .slot--short > :is(b, i) { display: none; } }
-@media (max-width: 640px) { .evening { --day: 4.75rem; } .evening__lane { height: 4.75rem; } .slot { padding: 0.6rem; } .slot b { font-size: 1.05rem; } .slot i { font-size: 0.8125rem; } }
+@media (max-width: 640px) { .evening { --day: 4.25rem; } .evening__lane { height: 4.75rem; } .evening__day { font-size: 0.9375rem; white-space: nowrap; } .slot { padding: 0.6rem 0.4rem; } .slot b { font-size: min(1.05rem, 4.1vw); } .slot i { font-size: 0.8125rem; } }

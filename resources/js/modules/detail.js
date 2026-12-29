@@ -17,11 +17,22 @@ export function initDetail() {
 
     const picture = (item) => (photos && item.photo_url) || item.image_url;
 
+    const list = (element, lines) => {
+        element.replaceChildren(...lines.map((line) => Object.assign(document.createElement('li'), { textContent: line })));
+        element.hidden = !lines.length;
+    };
+
     const fill = (index) => {
         current = (index + items.length) % items.length;
         const item = items[current];
         part('title').textContent = item.name;
         part('description').textContent = item.description;
+        part('news').textContent = item.care.good_news;
+        list(part('symptoms'), item.care.symptoms);
+        list(part('reasons'), item.care.reasons);
+        list(part('avoid'), item.care.avoid);
+        part('food').textContent = item.care.food_note;
+        body.scrollTop = 0;
         part('book').href = item.booking_url;
         part('whatsapp').href = item.whatsapp_url;
         return item;
@@ -63,7 +74,7 @@ export function initDetail() {
         busy = true;
         const old = media.querySelector('img');
         const next = old.cloneNode();
-        const copy = [part('title'), part('description')];
+        const copy = [part('title'), part('description'), part('news'), part('care')];
 
         gsap.to(copy, { autoAlpha: 0, y: -16, duration: 0.3, stagger: 0.05, ease: 'power2.in', onComplete: async () => {
             next.src = picture(fill(current + direction));

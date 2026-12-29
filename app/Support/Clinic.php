@@ -63,6 +63,7 @@ class Clinic
         return collect($items)->map(fn (array $item) => [
             ...$item,
             'description' => $item['description'] ?? config('clinic.default_description'),
+            'care' => config('care.'.($item['service'] ?? $item['slug'])),
             'image_url' => isset($item['gallery_alt'])
                 ? asset("images/photos/gallery-{$item['image']}.webp")
                 : asset("images/photos/services/{$item['slug']}.webp"),

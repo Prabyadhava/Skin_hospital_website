@@ -4,7 +4,7 @@
         @foreach ($treatments as $treatment)
             <li class="speciality" data-card>
                 <div class="speciality__photo" data-card-image data-mask>
-                    <x-photo :name="$treatment['image']" :width="1200" :height="960" sizes="(min-width: 1400px) 660px, (min-width: 600px) 47vw, 92vw" :alt="$treatment['photo_alt']" />
+                    <x-photo :name="$treatment['image']" :width="1200" :height="960" sizes="(min-width: 1400px) 660px, 47vw" :alt="$treatment['photo_alt']" />
                 </div>
                 <h3><a href="{{ route('services') }}#{{ $treatment['service'] }}" data-open-treatment="{{ $treatment['slug'] }}">{{ $treatment['name'] }}</a></h3>
             </li>

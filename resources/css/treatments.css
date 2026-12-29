@@ -34,6 +34,22 @@
 .panel--all li a { display: block; padding: 0.45rem 0; font: 400 1.45rem/1.25 var(--serif); text-decoration: none; transition: transform 0.4s var(--ease), color 0.2s; }
 .panel--all li a:hover { transform: translateX(0.6rem); color: var(--green); }
 
+/* Phones: swipe sideways through the treatments. The heading and the full list
+   span the row and stay put while the cards move. */
+@media (max-width: 639px) {
+    .treatments__track { --edge: calc(var(--gutter) - 1rem); grid-template-columns: var(--edge) repeat(6, 76vw) var(--edge); gap: 2.25rem 1rem; padding: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .treatments__track::-webkit-scrollbar { display: none; }
+    .treatments__track::before { content: ''; grid-area: 2 / 1; }
+    .panel:not(.panel--intro, .panel--all) { grid-row: 2; margin: 0; scroll-snap-align: start; }
+    .panel--intro, .panel--all { grid-column: 1 / -1; justify-self: start; position: sticky; left: 0; width: 100vw; margin: 0; padding-inline: var(--gutter); }
+    .panel--all { grid-row: 3; margin-top: 1.5rem; }
+    .panel .panel__mask { aspect-ratio: 4 / 5; margin: 0; }
+    .panel--split { background: none; color: inherit; }
+    .panel--split .panel__copy { padding: 1.5rem 0 0; }
+    .panel--split .panel__more { color: var(--green); }
+    .panel h3 { font-size: 1.85rem; }
+}
+
 @media (min-width: 640px) {
     .treatments__track { grid-template-columns: 1fr 1fr; gap: 5rem clamp(2rem, 5vw, 4rem); align-items: start; }
     .panel--intro, .panel--split, .panel--wide, .panel--full, .panel--all { grid-column: 1 / -1; }

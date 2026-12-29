@@ -42,6 +42,19 @@ class SiteTest extends TestCase
         }
     }
 
+    public function test_every_treatment_has_patient_information(): void
+    {
+        $this->assertSame(Clinic::treatments()->pluck('slug')->all(), array_keys(config('care')));
+
+        foreach (Clinic::treatments()->concat(Clinic::featured()) as $item) {
+            $this->assertNotEmpty($item['care']['good_news']);
+            $this->assertNotEmpty($item['care']['symptoms']);
+            $this->assertNotEmpty($item['care']['reasons']);
+            $this->assertIsArray($item['care']['avoid']);
+            $this->assertNotEmpty($item['care']['food_note']);
+        }
+    }
+
     public function test_services_page_has_the_film(): void
     {
         $this->get('/services')->assertSee('data-film', false);
