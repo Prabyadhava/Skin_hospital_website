@@ -1,0 +1,15 @@
+.specialities { padding: var(--section) var(--gutter); }
+.specialities > * { max-width: 84rem; margin-inline: auto; }
+.specialities h2 { color: var(--green-deep); text-align: center; }
+.specialities__grid { display: grid; gap: 2.5rem 1.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.speciality { position: relative; }
+.speciality__photo { aspect-ratio: 5 / 4; border-radius: 1.5rem; overflow: hidden; background: var(--sage); }
+.speciality__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.speciality h3 { margin-top: 1.1rem; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.speciality h3 a { text-decoration: none; }
+.speciality h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 1.5rem; }
+.speciality h3 a:focus-visible { outline: none; }
+.speciality h3 a:focus-visible::after { outline: 3px solid var(--green); outline-offset: 4px; }
+.specialities__note { margin-top: 2.5rem; font-size: 0.9375rem; color: var(--muted); }
+@media (min-width: 600px) { .specialities__grid { grid-template-columns: 1fr 1fr; } }
+@media (hover: hover) { .speciality:hover img { transform: scale(1.06); } }

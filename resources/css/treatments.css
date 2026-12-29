@@ -1,0 +1,98 @@
+/* Base: natural vertical flow for phones, a staggered grid for tablets. */
+.treatments { position: relative; background: var(--ivory); padding: var(--section) 0; overflow: clip; }
+.treatments__track { display: grid; gap: 4.5rem; padding: 0 var(--gutter); }
+.treatments__bar { display: none; }
+
+.panel { position: relative; }
+.panel--intro h2 { font-size: clamp(3.2rem, 9vw, 8.5rem); color: var(--green-deep); }
+.panel--intro p { margin-top: 1.5rem; font-size: 1.1875rem; max-width: 20rem; }
+
+.panel__mask { overflow: hidden; aspect-ratio: 4 / 5; }
+.panel__zoom { width: 100%; height: 100%; transition: transform 1.4s var(--ease); }
+.panel__mask img { width: 100%; height: 100%; object-fit: cover; }
+.panel__copy { padding-top: 1.5rem; }
+.panel h3 { font-size: clamp(2.1rem, 3.7vw, 3.9rem); }
+.panel h3 a { text-decoration: none; }
+.panel h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.panel h3 a:focus-visible { outline: none; }
+.panel h3 a:focus-visible::after { outline: 3px solid var(--green); outline-offset: -3px; }
+.panel__copy p { margin-top: 0.9rem; font-size: 1.125rem; max-width: 22rem; }
+.panel__more { display: inline-block; margin-top: 1.25rem; color: var(--green); }
+@media (hover: hover) { .panel:hover .panel__zoom { transform: scale(1.07); } }
+
+.panel--arch .panel__mask { border-radius: 50vw 50vw 0 0; }
+.panel--arch .panel__mask img { object-position: 50% 12%; }
+.panel--wide .panel__mask, .panel--full .panel__mask { aspect-ratio: 5 / 4; margin-inline: calc(var(--gutter) * -1); }
+.panel--round .panel__mask { aspect-ratio: 1; border-radius: 50%; }
+.panel--split { background: var(--green); color: var(--ivory); margin-inline: calc(var(--gutter) * -1); }
+.panel--split .panel__copy { padding: 2rem var(--gutter) 3rem; }
+.panel--split .panel__more { color: var(--ivory); }
+.panel--split h3 a:focus-visible::after { outline-color: var(--ivory); }
+
+.panel--all { background: var(--sage); margin-inline: calc(var(--gutter) * -1); padding: 3rem var(--gutter); }
+.panel--all ul { margin-bottom: 2rem; }
+.panel--all li a { display: block; padding: 0.45rem 0; font: 400 1.45rem/1.25 var(--serif); text-decoration: none; transition: transform 0.4s var(--ease), color 0.2s; }
+.panel--all li a:hover { transform: translateX(0.6rem); color: var(--green); }
+
+@media (min-width: 640px) {
+    .treatments__track { grid-template-columns: 1fr 1fr; gap: 5rem clamp(2rem, 5vw, 4rem); align-items: start; }
+    .panel--intro, .panel--split, .panel--wide, .panel--full, .panel--all { grid-column: 1 / -1; }
+    .panel--arch { margin-top: 8rem; }
+    .panel--split { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+    .panel--wide .panel__mask { margin-inline: 0; }
+    .panel--round { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+    .panel--full .panel__copy { padding-top: 2rem; }
+    .panel--all ul { columns: 2; column-gap: 3rem; }
+}
+
+/* Large screens: a pinned horizontal gallery (see js/modules/treatments.js). */
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .js .treatments { height: 100svh; padding: 0; --bar: 5.5rem; }
+    .js .treatments__track { display: flex; align-items: stretch; gap: 0; width: max-content; height: calc(100svh - var(--bar)); padding: 0; will-change: transform; }
+    .js .panel { flex: none; margin: 0; height: 100%; }
+    .js .panel__mask { aspect-ratio: auto; margin: 0; }
+    .js .panel__copy { padding: 0; }
+
+    .js .panel--intro { width: 46vw; padding: 0 4vw var(--bar) var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; }
+
+    /* Full-height image, copy set into its lower edge */
+    .js .panel--tall { width: 36vw; }
+    .js .panel--tall .panel__mask { position: absolute; inset: 0; }
+    .js .panel--tall .panel__mask::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(38 24 16 / 0.82) 75%); }
+    .js .panel--tall .panel__copy { position: absolute; left: 2.5vw; right: 2.5vw; bottom: 5vh; color: var(--ivory); }
+    .js .panel--tall .panel__more { color: inherit; }
+
+    /* Copy above, arch rising from the baseline */
+    .js .panel--arch { width: 38vw; padding: 13vh 6vw 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4vh; }
+    .js .panel--arch .panel__mask { order: 1; flex: 1; min-height: 0; border-radius: 20vw 20vw 0 0; }
+
+    /* Image and colour block side by side */
+    .js .panel--split { width: 58vw; display: grid; grid-template-columns: 1fr 1fr; }
+    .js .panel--split .panel__mask { height: 100%; }
+    .js .panel--split .panel__copy { padding: 0 3vw 6vh; align-self: end; }
+
+    /* Landscape image, copy hanging off its left edge */
+    .js .panel--wide { width: 58vw; padding: 13vh 5vw 5vh 7vw; display: flex; flex-direction: column; }
+    .js .panel--wide .panel__mask { flex: 1; min-height: 0; }
+    .js .panel--wide .panel__copy { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 2vw; align-items: end; padding-top: 3.5vh; }
+    .js .panel--wide .panel__copy > * { margin: 0; }
+
+    /* Circle with the copy tucked under its shoulder */
+    .js .panel--round { width: 60vw; display: block; }
+    .js .panel--round .panel__mask { position: absolute; right: 4vw; top: 12vh; width: min(34vw, 62vh); height: min(34vw, 62vh); }
+    .js .panel--round .panel__copy { position: absolute; left: 3vw; bottom: 6vh; width: 20vw; }
+
+    /* Edge-to-edge image, copy in its open space */
+    .js .panel--full { width: 72vw; }
+    .js .panel--full .panel__mask { position: absolute; inset: 0; }
+    .js .panel--full .panel__copy { position: absolute; right: 1.5vw; top: 13vh; width: 21.5vw; }
+    .js .panel--full .panel__copy p { max-width: 15vw; }
+
+    .js .panel--all { width: 52vw; padding: 13vh 4vw 5vh; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+    .js .panel--all ul { columns: 2; column-gap: 3vw; margin: 0; width: 100%; }
+    .js .panel--all li a { font-size: min(1.75rem, 3.6vh); padding: 1.1vh 0; }
+
+    .js .treatments__bar { position: absolute; inset: auto 0 0; height: var(--bar); padding: 0 var(--gutter); display: flex; align-items: center; gap: 0.75rem; background: var(--ivory); }
+    .treatments__progress { flex: 1; height: 1px; margin-right: 2rem; background: var(--rule); }
+    .treatments__progress span { display: block; height: 3px; margin-top: -1px; background: var(--green); transform: scaleX(0); transform-origin: left; }
+}

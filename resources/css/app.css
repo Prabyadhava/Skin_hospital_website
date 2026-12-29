@@ -1,0 +1,9 @@
+@import 'swiper/css';
+@import './base.css';
+@import './components.css';
+@import './home.css';
+@import './fragments.css';
+@import './specialities.css';
+@import './treatments.css';
+@import './pages.css';
+@import './booking-page.css';

@@ -1,0 +1,32 @@
+/* Without JavaScript or with reduced motion: each image with its text below. */
+.fragments__canvas, .fragments__shade { display: none; }
+.fragments__slides { display: grid; gap: clamp(3rem, 7vw, 6rem); }
+.fragments__slide img { width: 100%; max-height: 90vh; object-fit: cover; }
+.fragments__caption { padding: 1.5rem var(--gutter) 0; }
+.fragments__caption h2 { color: var(--green-deep); }
+.fragments__caption p { margin: 0.9rem 0 0.75rem; max-width: 34rem; }
+
+/* The pin is position: sticky, which stays steady under touch scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+    .js .fragments { --pace: 80vh; height: calc(100vh + var(--transitions) * var(--pace)); background: var(--green-deep); }
+    .js .fragments__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; isolation: isolate; background: var(--green-deep); color: #fff; }
+    .js .fragments__canvas { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+    .js .fragments__shade { display: block; position: absolute; z-index: 2; inset: 35% 0 0; background: linear-gradient(to top, rgb(20 40 35 / 0.92), rgb(20 40 35 / 0.74) 38%, rgb(20 40 35 / 0)); pointer-events: none; }
+    .js .fragments__slides { display: block; }
+    .js .fragments__slide picture { position: absolute; inset: 0; }
+    .js .fragments__slide:not(:first-child) picture { opacity: 0; }
+    .js .fragments__slide img { height: 100%; max-height: none; }
+    .js .fragments__caption { --bars: 0px; position: absolute; z-index: 3; inset: auto 0 0; padding: 0 var(--gutter) calc(clamp(1.75rem, 6vh, 4.5rem) + var(--bars)); pointer-events: none; }
+    .js .fragments__slide:not(:first-child) .fragments__caption { opacity: 0; }
+    .js .fragments__slide.is-current .fragments__caption { pointer-events: auto; }
+    .js .fragments__caption h2 { color: inherit; font-size: clamp(2.3rem, min(6.4vw, 13vh), 6rem); }
+    .js .fragments__caption a:focus-visible { outline-color: #fff; }
+
+    /* Size to the screen without browser bars, but keep the text above them. */
+    @supports (height: 100lvh) {
+        .js .fragments { --pace: 80lvh; height: calc(100lvh + var(--transitions) * var(--pace)); }
+        .js .fragments__stage { height: 100lvh; }
+        .js .fragments__caption { --bars: calc(100lvh - 100svh); }
+    }
+    @media (min-width: 1024px) { .js .fragments { --pace: 105vh; } }
+}

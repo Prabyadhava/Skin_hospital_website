@@ -1,0 +1,121 @@
+/* Hero: stacked by default, a pinned stage on large screens (see js/modules/hero.js). */
+.hero { padding-top: var(--header); }
+.hero__copy { padding: clamp(2rem, 6vw, 4rem) var(--gutter); }
+.hero h1 { color: var(--green-deep); }
+.hero h1 em { font-style: italic; }
+.hero__support { margin-top: 2rem; max-width: 30rem; }
+.hero__support p { font-size: 1.125rem; margin-bottom: 2rem; }
+.hero__stage { display: flex; flex-direction: column; }
+.hero__copy { order: -1; }
+.hero__media { position: relative; height: min(110vw, 72svh); overflow: hidden; }
+.hero__image, .hero__image img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+.hero__scrim { position: absolute; inset: 0; background: var(--ivory); opacity: 0; }
+.hero__veil { display: none; position: absolute; inset: 0; background: var(--ivory); transform-origin: top; }
+.hero__mission { padding: var(--section) var(--gutter); max-width: 62rem; }
+.hero__mission h2 { font: 600 1.125rem/1.4 var(--sans); letter-spacing: 0; margin-bottom: 1.5rem; }
+.hero__mission p { font: 400 clamp(1.6rem, 3vw, 2.9rem)/1.32 var(--serif); color: var(--green-deep); }
+
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .js .hero { padding-top: 0; }
+    .js .hero__stage { position: relative; display: block; height: 100svh; overflow: clip; }
+    .js .hero__media { position: absolute; inset: 0; height: auto; }
+    /* The photo fills the right side and dissolves into the page behind the headline. */
+    .js .hero__image { position: absolute; inset: 0 0 0 auto; width: 74vw; transform-origin: 75% 45%; -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 40%); mask-image: linear-gradient(90deg, transparent 20%, #000 40%); }
+    .js .hero__veil { display: block; }
+    .js .hero__copy { position: absolute; inset: 0 auto 9vh var(--gutter); width: 60vw; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+    .js .hero h1 { font-size: min(8.1vw, 14.2vh); max-width: 50vw; }
+    .js .hero__support { width: 27rem; max-width: 45vw; }
+    .js .hero__mission { position: absolute; inset: 0; margin: auto; display: grid; align-content: center; visibility: hidden; }
+    .js .hero__mission p { font-size: min(3vw, 5.4vh); }
+}
+
+/* About */
+.about { display: grid; }
+.about__pane { height: 90vw; overflow: hidden; }
+.about__pane > div { height: 120%; margin-top: -10%; }
+.about__pane img { width: 100%; height: 100%; object-fit: cover; }
+.about__body { padding: var(--section) var(--gutter); }
+.about__body h2 { color: var(--green-deep); }
+.about__text { margin-top: 2.5rem; max-width: 32rem; display: grid; gap: 1.5rem; }
+.about__sign { font: italic 400 1.6rem/1.2 var(--serif); color: var(--green); }
+.about__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 4rem; }
+.about__photo { aspect-ratio: 4 / 5; border-radius: 1.25rem; overflow: hidden; }
+.about__photo:last-child { margin-top: 4rem; }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 1024px) {
+    .about { grid-template-columns: 1fr 1fr; }
+    .about__pane { position: sticky; top: 0; height: 100svh; }
+    .about__body { min-height: 130svh; display: flex; flex-direction: column; justify-content: center; padding-left: clamp(3rem, 7vw, 8rem); }
+    .about__photos { max-width: 38rem; }
+}
+
+/* Doctor */
+.doctor { display: grid; gap: 3rem clamp(3rem, 8vw, 9rem); padding: var(--section) var(--gutter); background: var(--sage); }
+.doctor__portrait { width: 100%; max-width: 25rem; aspect-ratio: 401 / 444; overflow: hidden; }
+.doctor__portrait img { width: 100%; height: 100%; object-fit: cover; }
+.doctor h2 { font-size: clamp(2.6rem, 6.6vw, 6.5rem); color: var(--green-deep); }
+.doctor__role { margin-top: 1.5rem; font-weight: 600; }
+.doctor__summary { margin: 1.5rem 0 1.25rem; max-width: 36rem; font-size: 1.125rem; }
+
+.journey { display: grid; gap: 2rem; }
+.journey li { position: relative; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.journey li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.journey strong { display: block; font: 400 1.75rem/1.2 var(--serif); margin-bottom: 0.4rem; }
+.journey span { display: block; max-width: 17rem; }
+
+@media (min-width: 768px) {
+    .doctor { grid-template-columns: minmax(0, 25rem) 1fr; align-items: end; }
+    .doctor .journey { grid-column: 1 / -1; margin-top: 3rem; }
+    .journey { grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .journey li { padding-right: 1.5rem; }
+}
+
+/* Stories */
+.stories { padding: var(--section) 0; overflow: clip; }
+.stories__head, .stories__foot { padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+.stories__head h2 { color: var(--green-deep); }
+.stories__head p { max-width: 24rem; }
+.stories__slider { margin: clamp(2.5rem, 6vw, 5rem) 0; padding: 0 var(--gutter); overflow: visible; }
+.story { width: min(84vw, 52rem); height: auto; padding-right: clamp(2rem, 6vw, 6rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; transition: opacity 0.6s; }
+.swiper-initialized .story:not(.swiper-slide-active) { opacity: 0.32; }
+.story blockquote { font: 400 clamp(1.6rem, 3.3vw, 3rem)/1.28 var(--serif); }
+.story blockquote::before { content: '“'; }
+.story blockquote::after { content: '”'; }
+.story figcaption { font-weight: 600; color: var(--green); }
+.stories__nav { display: flex; gap: 0.75rem; }
+html:not(.js) .stories__nav { display: none; }
+
+/* Locations */
+.locations { padding: var(--section) var(--gutter); background: var(--sage); }
+.locations__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+.locations h2 { color: var(--green-deep); max-width: 11em; }
+.locations__status { max-width: 24rem; font-weight: 600; }
+
+.evening { --day: 6rem; margin: clamp(2.5rem, 6vw, 5rem) 0; }
+.evening__scale { display: grid; grid-template-columns: repeat(9, 1fr); margin-left: var(--day); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.evening__scale span { white-space: nowrap; transform: translateX(-50%); width: max-content; }
+.evening__scale span:nth-child(1) { grid-column: 2; }
+.evening__scale span:nth-child(2) { grid-column: 4; }
+.evening__scale span:nth-child(3) { grid-column: 6; }
+.evening__scale span:nth-child(4) { grid-column: 8; }
+.evening__scale span:nth-child(5) { grid-column: 9; justify-self: end; transform: none; }
+.evening__scale span { grid-row: 1; }
+.evening__row { display: flex; align-items: center; margin-top: 0.75rem; }
+.evening__day { flex: 0 0 var(--day); font-weight: 600; }
+.evening__lane { flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 0; height: 6.5rem; background: linear-gradient(90deg, var(--rule) 1px, transparent 1px) calc(100% / 9) 0 / calc(100% / 4.5) 100%; }
+.slot { position: relative; margin: 0 1px; padding: 0.9rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; line-height: 1.3; }
+.slot b { font: 400 1.35rem/1.1 var(--serif); }
+.slot i { font-style: normal; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.slot--virudhunagar { background: var(--green); color: var(--ivory); }
+.slot--soolakkarai { background: var(--gold); color: #1f2220; }
+.slot--short { font-size: 0.9rem; }
+
+.locations__cards { display: grid; gap: 3rem; }
+.clinic { padding-top: 1.75rem; border-top: 6px solid var(--green); display: grid; gap: 1.25rem; justify-items: start; }
+.clinic--soolakkarai { border-color: var(--gold); }
+.clinic h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
+@media (min-width: 768px) { .locations__cards { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+@media (max-width: 1500px) { .slot--short { padding-inline: 0.6rem; justify-content: flex-end; } .slot--short b { display: none; } }
+@media (max-width: 1023px) { .slot--short { padding: 0; } .slot--short > :is(b, i) { display: none; } }
+@media (max-width: 640px) { .evening { --day: 4.75rem; } .evening__lane { height: 4.75rem; } .slot { padding: 0.6rem; } .slot b { font-size: 1.05rem; } .slot i { font-size: 0.8125rem; } }
